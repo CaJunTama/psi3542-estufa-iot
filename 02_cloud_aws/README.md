@@ -1,6 +1,6 @@
-# Backend AWS e cliente web — PSI3542 Estufa
+# Backend AWS e cliente web - PSI3542 Estufa
 
-Versão funcional P6–P7: `6865fbd`. Este documento descreve a configuração efetivamente utilizada na PoC e orienta o provisionamento manual. Não é um template de infraestrutura automatizado validado. A referência didática original de CloudFormation não integra esta distribuição. O provisionamento descrito neste documento deve ser realizado manualmente.
+Versão funcional P6-P7: `6865fbd`. Este documento descreve a configuração efetivamente utilizada na PoC e orienta o provisionamento manual. Não é um template de infraestrutura automatizado validado. A referência didática original de CloudFormation não integra esta distribuição. O provisionamento descrito neste documento deve ser realizado manualmente.
 
 ## Recursos e fluxos
 
@@ -65,7 +65,7 @@ Histórico: ordenação por ingestão decrescente, `limit` de 1 a 200 (padrão 6
 {"temp_min":20,"temp_max":30,"humidity_min":40,"humidity_max":80}
 ```
 
-Validação: T 0–50 °C, UR 0–100%, intervalo mínimo de T 3 °C e de UR 5 pontos percentuais. Publicação QoS 1 sem retain. HTTP 202 significa aceitação do comando para envio; confirmar a alteração pela telemetria do dispositivo.
+Validação: T 0-50 °C, UR 0-100%, intervalo mínimo de T 3 °C e de UR 5 pontos percentuais. Publicação QoS 1 sem retain. HTTP 202 significa aceitação do comando para envio; confirmar a alteração pela telemetria do dispositivo.
 
 A função Authorizer compara SHA-256 do token com `TOKEN_SHA256` configurado como variável de ambiente e restringe a autorização à rota POST e ao Thing específico. Gerar um token aleatório com 32 bytes e guardar somente em local seguro; configurar o hash na Lambda, não no código-fonte. Configurar identity source `$request.header.Authorization`, payload 2.0, respostas simples e TTL 0. Conceder ao API Gateway permissão de invocação dessa função e associar o autorizador somente ao POST. O token deve ser enviado como `Authorization: Bearer <token>`. Não publicar nem o token nem o hash, e não registrar o cabeçalho Authorization em logs. O token compartilhado é uma simplificação da PoC.
 
