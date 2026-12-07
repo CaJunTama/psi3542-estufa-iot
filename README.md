@@ -2,13 +2,13 @@
 
 **ESP32 · ESP-IDF 6.0.2 · FreeRTOS · C · MQTT/TLS · AWS · Python · JavaScript**
 
-Trabalho final da disciplina PSI3542 — Sistemas Embarcados para IoT, Escola Politécnica da USP (2026).
+Trabalho final da disciplina PSI3542 - Sistemas Embarcados para IoT, Escola Politécnica da USP (2026).
 
 Prova de conceito de um sistema embarcado conectado à nuvem para monitoramento de temperatura e umidade relativa, alerta sonoro local, consulta de histórico e ajuste remoto dos limites climáticos. A operação local é mantida mesmo durante a perda da conectividade.
 
 **Autores:** Enzo Gevartosky e Cauê Junji Tamagusku.
 
-**[Acessar a interface web da demonstração](https://cajuntama.github.io/psi3542-estufa-iot/)** — a exibição de novas medições depende de o dispositivo estar conectado; comandos remotos exigem autorização.
+**[Acessar a interface web da demonstração](https://cajuntama.github.io/psi3542-estufa-iot/)** - a exibição de novas medições depende de o dispositivo estar conectado; comandos remotos exigem autorização.
 
 ## Resultados em destaque
 
