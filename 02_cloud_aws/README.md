@@ -16,7 +16,7 @@ Região: US East (Ohio), `us-east-2`. Thing: `psi3542-monitor-estufa`.
 | Lambda Authorizer | `psi3542-estufa-authorizer` |
 | HTTP API | `psi3542-a11-api`, stage `$default`, auto deploy |
 | Authorizer da HTTP API | `psi3542-estufa-auth`, tipo REQUEST, formato 2.0, respostas simples, cache TTL 0 |
-| Cliente Web | GitHub Pages, repositório separado `CaJunTama/psi3542-estufa-web` |
+| Cliente Web | GitHub Pages, repositório separado `CaJunTama/psi3542-estufa-iot` |
 
 O código atualizado das três funções está nos diretórios `lambda_ingest`, `lambda_api` e `lambda_authorizer`. Usar Python 3.12 na Lambda, com handler `lambda_function.lambda_handler` se o arquivo tiver esse nome. Conferir o handler configurado antes de implantar; a infraestrutura histórica pode usar `index.lambda_handler`. Não substituir recursos em operação apenas para reproduzir este documento.
 
@@ -79,7 +79,7 @@ CORS da HTTP API: origens `http://127.0.0.1:8000` e `https://cajuntama.github.io
 python -m http.server 8000 --bind 127.0.0.1 --directory 02_cloud_aws/web_client
 ```
 
-Abrir `http://127.0.0.1:8000`. Para acesso remoto, publicar apenas os quatro arquivos estáticos em repositório separado, configurar GitHub Pages a partir da raiz da branch `main` com HTTPS e, se necessário, `.nojekyll`. Não publicar o repositório principal nem seu histórico. A interface validada está em https://cajuntama.github.io/psi3542-estufa-web/.
+Abrir `http://127.0.0.1:8000`. Para acesso remoto, publicar apenas os quatro arquivos estáticos em repositório separado, configurar GitHub Pages a partir da raiz da branch `main` com HTTPS e, se necessário, `.nojekyll`. Não publicar o repositório principal nem seu histórico. A interface validada está em https://cajuntama.github.io/psi3542-estufa-iot/.
 
 ## Verificação de funcionamento
 

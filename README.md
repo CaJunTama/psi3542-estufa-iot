@@ -8,7 +8,7 @@ Prova de conceito de um sistema embarcado conectado à nuvem para monitoramento 
 
 **Autores:** Enzo Gevartosky e Cauê Junji Tamagusku.
 
-**[Acessar a interface web da demonstração](https://cajuntama.github.io/psi3542-estufa-web/)** — a exibição de novas medições depende de o dispositivo estar conectado; comandos remotos exigem autorização.
+**[Acessar a interface web da demonstração](https://cajuntama.github.io/psi3542-estufa-iot/)** — a exibição de novas medições depende de o dispositivo estar conectado; comandos remotos exigem autorização.
 
 ## Resultados em destaque
 
@@ -153,3 +153,10 @@ Resultados registrados: API 21/21, Ingest 21/21, Authorizer 8/8, quatro grupos d
 ## Créditos
 
 Desenvolvido por Enzo Gevartosky e Cauê Junji Tamagusku como trabalho acadêmico da disciplina PSI3542, com base na aplicação ESP32–AWS–Web das aulas 10 e 11. As bibliotecas de terceiros mantêm suas licenças próprias. Não se atribui uma licença aberta ao código-base didático sem a autorização dos titulares.
+
+## Documentação e demonstração
+
+- [Relatório técnico](documentation/relatorio_tecnico.pdf)
+- [Apresentação](documentation/apresentacao.pdf)
+- [Fotografia do protótipo](documentation/evidencias/prototipo.jpg)
+- [Vídeo de demonstração](https://github.com/CaJunTama/psi3542-estufa-iot/releases/tag/v1.0.0)
