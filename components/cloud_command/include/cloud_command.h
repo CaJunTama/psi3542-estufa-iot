@@ -1,0 +1,20 @@
+#pragma once
+#include <stdbool.h>
+#include <stddef.h>
+#include "esp_err.h"
+#include "alarm_logic.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+typedef enum { CLOUD_COMMAND_LED_SET = 0, CLOUD_COMMAND_LIMITS_SET } cloud_command_type_t;
+typedef struct {
+    cloud_command_type_t type;
+    union { struct { bool on; } led_set; alarm_limits_t limits; } data;
+} cloud_command_t;
+esp_err_t cloud_command_decode(const char *expected_topic,
+                               const char *topic, size_t topic_len,
+                               const char *payload, size_t payload_len,
+                               cloud_command_t *out);
+#ifdef __cplusplus
+}
+#endif

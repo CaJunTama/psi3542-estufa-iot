@@ -1,0 +1,17 @@
+"""Check local C sources against the host regression snapshot (LF-normalized SHA-256)."""
+from pathlib import Path
+import hashlib
+
+ROOT = Path(__file__).resolve().parents[2]
+EXPECTED = {'components/alarm_logic/alarm_logic.c': 'a057d4aa8e11e280fa8dde5d1d884753ebbb621105a6c9e41b7860acb4aae8ea', 'components/alarm_logic/include/alarm_logic.h': '55b1ca24031d59aec25afab3aa8d44ee83f0b41bf7060b9cba84864ac932f8de', 'components/api_logic/api_logic.c': '7159613558a2a13f616649e7eb5c79a274d347257a0dc2eac90eb6fcf84cd790', 'components/api_logic/include/api_logic.h': 'e99fbafe8b8bbfb707dcffb1e25506cabaf6ac372834c22637bb8ad60770d036', 'components/cloud_command/cloud_command.c': '072c0ae37938cd7339c3d15e049de86fa179885f407a9bfb1a0e4d55b0a9bc89', 'components/cloud_command/include/cloud_command.h': '893b26d6d820836d4d9152a7c07e3c6244dd6d6081826281ec12cd6e9653aa60', 'components/connectivity_fsm/connectivity_fsm.c': '607fb4b392ec608cd8125d1a5397afbc1be8fe6098508c456ee589af8fcb58b1', 'components/connectivity_fsm/include/connectivity_fsm.h': '5d307de77d393cf6654dcf240472d8c69b2c4115b2a1d1d314698f90afdf600e', 'components/device_state/device_state.c': '9997da3cf4ba06c25378c43c6ae76a23967cb31c344aaa0b256c4063179969c2', 'components/device_state/include/device_state.h': '46fcbc543baec0d5c0cd1f6400ec1b626e8460e49eef0b4780bf5bfa9d5d726a', 'components/lcd1602/include/lcd_panel.h': '984dba3222e46dff287378694cd59b4aa1d5a8728213bc64125f31df08b5b2db', 'components/lcd1602/lcd_panel.c': '1b36e96a676daf8dc4a3917dd294c2562431f8e479b4aad9157e708e87be9029', 'components/telemetry/include/telemetry.h': '7060c2ec5d8c4cd1bae556288e6a84fde8cdba69d91d7d15e2cfc9b0b778252e', 'components/telemetry/telemetry.c': 'b51b6cef301b1dd52b8c9f16a2a246219361cc53cb03402a2996eb35b403e901', 'main/keypad_logic.c': '836316038ff525e70a95bf41c315842054b556f97e59892aad5e7f1f6a4c27fa', 'main/keypad_logic.h': '724d0a6adb61dd5190796fe365012c4a05e584fec2a35c9bfc3a4462d8514c3f', 'tests/alarm_logic/test_alarm_logic.c': '453bc2573cc555a8a525584aa177c3a2bdc847eeaf313d6abbae69e3c636ffbf', 'tests/climate_telemetry/stubs/esp_err.h': '42e626bd5ecce94d5d19bc8155f33fec8e30a551b8c0d5c6351e861ae1187adc', 'tests/climate_telemetry/stubs/freertos/FreeRTOS.h': 'c33c60f3980c951ea3ee83a7b3cb5da73527806c02f808f47752fe28131a2b65', 'tests/climate_telemetry/stubs/freertos/semphr.h': 'f97d768105d6505b2bd8435099641c47337644815f82c5904608c7d3507bbcd2', 'tests/climate_telemetry/test_climate_telemetry.c': '04ff829ebe63adcf29243b38ed888ffe15fe3fb7d1deebcaaab809fad0842402', 'tests/connectivity_recovery/test_connectivity_recovery.c': '946a450086d69ec1d243f6f0207748cf20bbb6e79a8aa962b7604836a8ecd0a3', 'tests/keypad_logic/test_keypad_logic.c': '7628c2aee30cbf094acb08a5b7c93970a9cc33ab151a0c074d6a829ba9806913', 'tests/lcd_panel/test_lcd_panel.c': '9fbb1d276bd744f3a07566bf9ed34c790d498f585607a928d748bfdf83f3a9ad', 'tests/remote_limits/test_remote_limits.c': '841b55c300ef97c7a1e5889effdfa926f570ac2cc539151952be2d6b816a561d'}
+
+if __name__ == "__main__":
+    errors = 0
+    for name, expected in EXPECTED.items():
+        path = ROOT / name
+        actual = hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest() if path.is_file() else None
+        if actual != expected:
+            print(f"{'MISSING' if actual is None else 'DIFFERENT'}: {name}")
+            errors += 1
+    print(f"MATCH: {len(EXPECTED)-errors}/{len(EXPECTED)} files (LF-normalized SHA-256)")
+    raise SystemExit(1 if errors else 0)

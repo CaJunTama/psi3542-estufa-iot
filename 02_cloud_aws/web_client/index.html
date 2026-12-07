@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSI3542 | Monitor climático de estufa</title><link rel="stylesheet" href="style.css">
+</head>
+<body><main>
+<header><p class="eyebrow">PSI3542 · Sistemas embarcados para IoT</p><h1>Monitor climático de estufa</h1><p class="muted">Telemetria e configuração remota</p></header>
+<details class="card" open><summary>Conexão com a API</summary>
+<div class="fields"><label>URL base HTTPS<input id="apiBaseUrl" type="url" autocomplete="off" placeholder="https://…execute-api.us-east-2.amazonaws.com"></label><label>Thing Name<input id="thingName" autocomplete="off" value="psi3542-monitor-estufa"></label></div>
+<label>Token de acesso (Bearer, se configurado na API)<input id="token" type="password" autocomplete="off" spellcheck="false"></label>
+<p class="muted small">Token mantido somente no campo desta página. Não use chaves AWS ou certificados do dispositivo. A autorização deve ser imposta pelo backend.</p>
+<div class="actions"><button id="refreshBtn">Atualizar estado</button><button class="secondary" id="clearConfigBtn">Limpar conexão</button><label class="inline"><input type="checkbox" id="auto"> Atualizar a cada 10 s</label></div><p id="status" role="status">Aguardando consulta.</p></details>
+<section class="card"><div class="section-head"><h2>Última telemetria</h2><span id="freshness" class="pill">Sem dados</span></div>
+<div class="metrics"><div><span>Temperatura</span><strong id="temperature">—</strong><small id="tempRange">Limites: —</small></div><div><span>Umidade relativa</span><strong id="humidity">—</strong><small id="humRange">Limites: —</small></div></div>
+<dl><dt>Alarme</dt><dd id="alarmState">—</dd><dt>Buzzer solicitado</dt><dd id="buzzer">—</dd><dt>Causas</dt><dd id="causes">—</dd><dt>Amostra</dt><dd id="measurementValidity">—</dd><dt>Sequência</dt><dd id="seq">—</dd><dt>Ingestão (hora local)</dt><dd id="ingestedAt">—</dd></dl>
+<p class="muted small">Último registro recebido pela AWS; não é prova de que o dispositivo esteja conectado neste instante.</p></section>
+<section class="card"><div class="section-head"><h2>Histórico climático</h2><button class="secondary" id="historyBtn">Consultar</button></div><p id="historyStatus" role="status">Nenhum histórico consultado.</p>
+<div class="charts"><div><h3>Temperatura (°C)</h3><svg id="tempChart" viewBox="0 0 340 190" role="img" aria-label="Gráfico de temperatura"></svg></div><div><h3>Umidade relativa (%)</h3><svg id="humChart" viewBox="0 0 340 190" role="img" aria-label="Gráfico de umidade"></svg></div></div>
+<p class="muted small">Eixo horizontal: horário de ingestão na AWS, não o instante exato da aquisição. Lacunas indicam amostras inválidas ou ausentes por mais de 12 s.</p>
+<div class="scroll"><table><thead><tr><th>Ingestão</th><th>Seq.</th><th>T (°C)</th><th>UR (%)</th><th>Alarme</th></tr></thead><tbody id="historyRows"></tbody></table></div><button id="moreBtn" class="secondary" disabled>Carregar anteriores</button></section>
+<section class="card"><h2>Configurar limites</h2><p class="muted small">Inteiros; temperatura 0–50 °C, intervalo ≥ 3 °C; umidade 0–100%, intervalo ≥ 5 pontos percentuais. Histereses fixas: 1 °C e 2 pp.</p>
+<form id="limitsForm"><div class="fields"><label>Temperatura mínima (°C)<input id="temp_min" type="number" min="0" max="50" step="1" required></label><label>Temperatura máxima (°C)<input id="temp_max" type="number" min="0" max="50" step="1" required></label><label>Umidade mínima (%)<input id="humidity_min" type="number" min="0" max="100" step="1" required></label><label>Umidade máxima (%)<input id="humidity_max" type="number" min="0" max="100" step="1" required></label></div><div class="actions"><button type="button" id="loadLimitsBtn" class="secondary">Copiar limites recebidos</button><button id="sendBtn" type="submit" disabled>Enviar limites</button></div></form>
+<p id="commandStatus" role="status">Envio habilitado apenas com token e telemetria recente. Configure a autorização da API antes do uso.</p><p class="muted small">HTTP 202 indica aceitação pelo backend, não aplicação. Consulte a telemetria posterior para conferir os limites. Não há confirmação individual por ID de comando.</p></section>
+<footer>PSI3542 · Prova de conceito · P7.4</footer></main><script src="config.js"></script><script src="app.js"></script></body></html>

@@ -1,0 +1,34 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "iot:Connect",
+      "Resource": "arn:aws:iot:<REGION>:<ACCOUNT_ID>:client/${iot:Connection.Thing.ThingName}",
+      "Condition": {
+        "Bool": {
+          "iot:Connection.Thing.IsAttached": "true"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": "iot:Publish",
+      "Resource": [
+        "arn:aws:iot:<REGION>:<ACCOUNT_ID>:topic/psi3542/${iot:Connection.Thing.ThingName}/telemetry",
+        "arn:aws:iot:<REGION>:<ACCOUNT_ID>:topic/psi3542/${iot:Connection.Thing.ThingName}/event",
+        "arn:aws:iot:<REGION>:<ACCOUNT_ID>:topic/psi3542/${iot:Connection.Thing.ThingName}/health"
+      ]
+    },
+    {
+      "Effect": "Allow",
+      "Action": "iot:Subscribe",
+      "Resource": "arn:aws:iot:<REGION>:<ACCOUNT_ID>:topicfilter/psi3542/${iot:Connection.Thing.ThingName}/command"
+    },
+    {
+      "Effect": "Allow",
+      "Action": "iot:Receive",
+      "Resource": "arn:aws:iot:<REGION>:<ACCOUNT_ID>:topic/psi3542/${iot:Connection.Thing.ThingName}/command"
+    }
+  ]
+}

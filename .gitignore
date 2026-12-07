@@ -1,0 +1,36 @@
+
+# Arquivos locais e gerados pelo ESP-IDF
+/build/
+/sdkconfig
+/sdkconfig.old
+
+# Credenciais privadas do dispositivo
+/components/aws_iot_credentials/certs/device.crt.pem
+/components/aws_iot_credentials/certs/private.key
+/components/aws_iot_credentials/certs/public.pem.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Logs experimentais
+/log.psi3542_*.txt
+
+# Segredos locais
+.env
+.env.local
+
+# Dependencias regeneradas pelo ESP-IDF
+/managed_components/
+
+# Configuracoes locais do editor
+/.vscode/
+
+# Outros arquivos locais de ambiente
+.env.*
+!.env.example
+
+# Video distribuido pelo GitHub Releases
+/documentation/evidencias/demonstracao.mp4

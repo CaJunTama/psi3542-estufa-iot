@@ -1,0 +1,97 @@
+menu "PSI3542 Aula 10"
+config A10_WIFI_SSID
+    string "Wi-Fi SSID"
+    default ""
+config A10_WIFI_PASSWORD
+    string "Wi-Fi Password"
+    default ""
+config A10_AWS_IOT_ENDPOINT
+    string "AWS IoT data endpoint (hostname only)"
+    default ""
+    help
+        Example: abcdefghijklmn-ats.iot.sa-east-1.amazonaws.com
+        Do not include mqtts:// or :8883. An empty endpoint disables the
+        AWS IoT/MQTT path for that boot while local and HTTP functions remain.
+config A10_THING_NAME
+    string "AWS IoT Thing name / MQTT client_id"
+    default "psi3542-g01"
+    help
+        Course convention: client_id = Thing name. Use 1 to 32 characters:
+        A-Z, a-z, 0-9, '-' or '_'. Do not use '/', '+' or '#'.
+config A10_SNTP_SERVER
+    string "SNTP server"
+    default "pool.ntp.org"
+config A10_HTTP_PORT
+    int "HTTP server port"
+    range 80 65535
+    default 80
+config A10_DHT11_GPIO
+    int "GPIO do DHT11"
+    range 0 33
+    default 4
+config A10_DOOR_GPIO
+    int "GPIO da chave/botao"
+    range 0 33
+    default 5
+config A10_DOOR_DEBOUNCE_MS
+    int "Janela de debounce da chave/botao (ms)"
+    range 10 200
+    default 50
+    help
+        Tempo de quietude exigido depois da ultima borda eletrica antes de
+        event_task amostrar o nivel logico da chave.
+config BUZZER_GPIO
+    int "GPIO do buzzer de aviso"
+    range 0 33
+    default 23
+config A10_SENSOR_PERIOD_MS
+    int "Periodo de aquisicao do DHT11 (ms)"
+    range 2000 60000
+    default 3000
+config A10_FORCE_SENSOR_UNAVAILABLE_READS
+    int "Extensao: forcar N aquisicoes iniciais como indisponiveis"
+    range 0 100
+    default 0
+config A10_PUBLISH_QUEUE_LEN
+    int "Publish queue length"
+    range 2 32
+    default 6
+config A10_COMMAND_QUEUE_LEN
+    int "Cloud command queue length"
+    range 1 16
+    default 4
+config A10_HEALTH_ENABLED
+    bool "Publicar health operacional no AWS IoT Core"
+    default y
+    help
+        Publica periodicamente o estado operacional do proprio dispositivo
+        em psi3542/<thingName>/health. Nao representa telemetria do ambiente.
+config A10_HEALTH_PERIOD_MS
+    int "Periodo do health report (ms)"
+    range 5000 300000
+    default 15000
+config A10_HEALTH_QOS
+    int "Health QoS"
+    range 0 1
+    default 0
+config A10_TELEMETRY_QOS
+    int "Telemetry QoS"
+    range 0 1
+    default 0
+config A10_EVENT_QOS
+    int "Event QoS"
+    range 0 1
+    default 1
+config A10_COMMAND_QOS
+    int "Command subscription QoS"
+    range 0 1
+    default 1
+config A10_COMMAND_MAX_PAYLOAD
+    int "Maximum cloud command payload (bytes)"
+    range 32 512
+    default 128
+config A10_LOCAL_BASELINE_MS
+    int "Baseline local antes de iniciar Wi-Fi (ms)"
+    range 0 60000
+    default 8000
+endmenu
