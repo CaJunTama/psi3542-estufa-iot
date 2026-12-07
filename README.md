@@ -14,7 +14,7 @@ Prova de conceito de um sistema embarcado conectado à nuvem para monitoramento 
 
 | Verificação | Resultado registrado |
 |---|---|
-| Requisitos funcionais | R1–R4 demonstrados em bancada |
+| Requisitos funcionais | R1-R4 demonstrados em bancada |
 | Operação pelo smartphone | 9 de 9 critérios aprovados |
 | Recuperação de conectividade | 10 de 10 critérios aprovados |
 | Testes Python | 50 de 50 aprovados (API, ingestão e autorização) |
