@@ -82,10 +82,10 @@ A tarefa `sensor_task` mantém a aquisição, a lógica de alarme, a atualizaç�
 ## Operação
 
 - Período nominal de aquisição: 3 s. O módulo DHT11 utilizado apresentou palavras de 16 bits em décimos; o firmware converte para valores inteiros e mantém a verificação de checksum.
-- Limites iniciais: T 20–30 °C; UR 40–80%; histerese de 1 °C e 2 pontos percentuais, respectivamente.
+- Limites iniciais: T 20-30 °C; UR 40-80%; histerese de 1 °C e 2 pontos percentuais, respectivamente.
 - Estados do alarme: NORMAL, ACTIVE e SILENCED. O acionamento ocorre fora dos limites; a normalização exige que todas as causas sejam eliminadas, considerando a histerese. SELECT silencia o buzzer sem cancelar a indicação de alarme. O alarme pode ser reativado após a normalização.
 - Leitura inválida não é tratada como leitura normal; o estado de alarme é preservado, com indicação de falha. A telemetria MQTT periódica é enfileirada quando válida; a observabilidade operacional inclui health e eventos de falha/recuperação.
-- A configuração remota exige quatro limites inteiros, com T em 0–50 °C, UR em 0–100%, diferença mínima de 3 °C e 5 pontos percentuais. Os limites são aplicados em conjunto, permanecem em RAM e retornam aos padrões após reset.
+- A configuração remota exige quatro limites inteiros, com T em 0-50 °C, UR em 0-100%, diferença mínima de 3 °C e 5 pontos percentuais. Os limites são aplicados em conjunto, permanecem em RAM e retornam aos padrões após reset.
 
 ## Instalação, compilação e gravação
 
